@@ -71,6 +71,7 @@ body {
     color: #888;
     padding: 24px;
 }
+
 /* P4: Flexbox และ Grid */
 .site-header {
     display: flex;
@@ -88,6 +89,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
 }
+
 /* P5: Responsive */
 @media (max-width: 900px) {
     .card-grid {
@@ -105,4 +107,25 @@ body {
         gap: 8px;
     }
 }
-    
+
+/* W02-P3: แถบค้นหา */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 8px 12px;
+    font: inherit;
+    border: 1px solid #c5ced8;
+    border-radius: 6px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
