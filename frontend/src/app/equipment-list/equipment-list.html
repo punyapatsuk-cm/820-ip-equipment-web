@@ -7,25 +7,26 @@
     </div>
     <section class="card-grid">
       @for (item of filtered; track item.id) {
-        <app-equipment-card [item]="item" [inCart]="isInCart(item)" (add)="onAdd($event)" />
+      <app-equipment-card [item]="item" [inCart]="isInCart(item)" (add)="onAdd($event)" />
       } @empty {
-        <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
+      <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
       }
     </section>
   </div>
 
   <aside class="cart">
     <h2>รายการที่จะยืม ({{ cartCount() }})</h2>
+    <p class="date">วันที่ขอยืม: {{ today | date: 'd MMMM y' }}</p>
     @for (item of cart(); track item.id) {
-      <div class="cart-item">
-        <span>{{ item.name }}</span>
-        <button class="link" (click)="remove(item)">ลบ</button>
-      </div>
+    <div class="cart-item">
+      <span>{{ item.name }}</span>
+      <button class="link" (click)="remove(item)">ลบ</button>
+    </div>
     } @empty {
-      <p class="empty">ยังไม่มีรายการ กด "เพิ่มในรายการยืม" ที่การ์ด</p>
+    <p class="empty">ยังไม่มีรายการ กด "เพิ่มในรายการยืม" ที่การ์ด</p>
     }
     @if (cartCount() > 0) {
-      <button class="btn" (click)="clear()">ล้างรายการ</button>
+    <button class="btn" (click)="clear()">ล้างรายการ</button>
     }
   </aside>
 </div>
